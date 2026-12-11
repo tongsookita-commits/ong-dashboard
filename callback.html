@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connecting… – Tongsook Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Connecting your TikTok account…</h1>
+<p id="msg">Sending you back to the dashboard on this computer.</p>
+<p id="fallback" hidden>If nothing happens, make sure the dashboard program is running on this computer, then <a id="link" href="#">click here</a>.</p>
+</main>
+<script>
+  // TikTok sends ?code=...&state=... here. Forward them to the dashboard running on this computer.
+  // The code is used once by the local program; it is not stored on this website.
+  var target = "http://127.0.0.1:8765/callback" + window.location.search;
+  document.getElementById("link").href = target;
+  if (window.location.search) {
+    window.location.replace(target);
+    setTimeout(function () { document.getElementById("fallback").hidden = false; }, 2500);
+  } else {
+    document.getElementById("msg").textContent = "This page is used after logging in with TikTok.";
+  }
+</script>
+</body>
+</html>
